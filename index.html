@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Raksha Bandhan — For Kavya Didi &amp; Pragya Didi</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --accent:#ff6b6b; /* coral */
+      --accent2:#ffd166; /* warm yellow */
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.03);
+      --radius:18px;
+      --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:var(--font-sans);background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,107,0.06), transparent 8%), radial-gradient(1200px 600px at 90% 90%, rgba(255,209,102,0.04), transparent 8%), var(--bg);color:#e6eef8}
+
+    /* page layout */
+    .container{max-width:1100px;margin:40px auto;padding:32px}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .badge{width:62px;height:62px;background:linear-gradient(135deg,var(--accent),#ff9aa2);border-radius:14px;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .badge svg{filter:drop-shadow(0 6px 18px rgba(255,107,107,0.18))}
+    h1{font-size:1.6rem;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:var(--radius);backdrop-filter: blur(6px);box-shadow: 0 6px 30px rgba(2,6,23,0.6)}
+
+    .intro h2{margin:0 0 8px;font-size:1.3rem}
+    .intro p{color:var(--muted);line-height:1.5}
+
+    .sisters{display:flex;gap:14px;margin-top:18px}
+    .sister{flex:1;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008));padding:14px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s}
+    .sister:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(2,6,23,0.6)}
+    .avatar{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.6rem;background:linear-gradient(135deg,var(--accent2),#fff3cd);color:#082032}
+    .sname{font-weight:700}
+    .srole{color:var(--muted);font-size:0.86rem}
+
+    /* right column */
+    .panel{display:flex;flex-direction:column;gap:12px}
+    .ribbon{background:linear-gradient(90deg,var(--accent),#ff8aa3);color:#061224;padding:10px 14px;border-radius:12px;font-weight:700;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(255,107,107,0.12)}
+
+    .actions{display:flex;gap:10px;margin-top:8px}
+    .btn{padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn:active{transform:translateY(2px)}
+    .btn-music{background:linear-gradient(90deg,#52c7b8,#7be495);color:#022a27}
+    .btn-puzzle{background:linear-gradient(90deg,#6b8eff,#9fa8ff);color:#05102a}
+
+    /* puzzle list */
+    .puzzles{margin-top:16px;display:grid;gap:10px}
+    .puzzle{padding:12px;border-radius:12px;background:var(--card);display:flex;align-items:center;gap:12px}
+    .puzzle .num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:800;color:#061224}
+    .ptext{font-weight:600}
+    .pdesc{color:var(--muted);font-size:0.9rem}
+
+    /* footer */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    /* confetti canvas */
+    #confetti{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .container{padding:18px;margin:18px}
+      .avatar{width:80px;height:80px;font-size:1.2rem}
+    }
+
+    /* small playful effect for heading */
+    .sparkle{display:inline-block;position:relative}
+    .sparkle::after{content:'✨';position:absolute;right:-18px;top:-6px;opacity:0;transform:scale(.7) translateY(6px);animation:pop 2s infinite linear}
+    @keyframes pop{0%,80%{opacity:0;transform:scale(.7) translateY(6px)}90%{opacity:1;transform:scale(1.1) translateY(-2px)}100%{opacity:0;transform:scale(.7) translateY(6px)}}
+
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="badge" aria-hidden>
+          <!-- simple rakhi icon -->
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="6" fill="white" opacity="0.92" />
+            <path d="M12 5v14M5 12h14" stroke="#ff6b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>FeelBuddy — <span style="color:var(--accent2)">Raksha Bandhan</span></h1>
+          <p class="lead">A small celebration page for <strong>Kavya Didi</strong> &amp; <strong>Pragya Didi</strong></p>
+        </div>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section class="card intro">
+        <h2>Hey <span class="sparkle">Siblings</span> — celebrate with a smile!</h2>
+        <p>Send love, play a tune, or challenge them with a fun puzzle. This little page has cheerful animations, music controls, and simple puzzles you can try together.</p>
+
+        <div class="sisters">
+          <div class="sister">
+            <div class="avatar">K</div>
+            <div class="sname">Kavya Didi</div>
+            <div class="srole">The protective &amp; loving one</div>
+          </div>
+          <div class="sister">
+            <div class="avatar">P</div>
+            <div class="sname">Pragya Didi</div>
+            <div class="srole">The cheerful mischief-maker</div>
+          </div>
+        </div>
+
+        <div class="puzzles">
+          <div class="puzzle"><div class="num">1</div><div><div class="ptext">Riddle — "I speak without a mouth..."</div><div class="pdesc">Answer: <em>Echo</em></div></div></div>
+          <div class="puzzle"><div class="num">2</div><div><div class="ptext">Word Puzzle — Swap letters to make "HEART" from "EARTH"</div><div class="pdesc">Try rearranging letters — it becomes a symbol of love.</div></div></div>
+          <div class="puzzle"><div class="num">3</div><div><div class="ptext">Mini Quiz — Which note sounds happiest: C Major or B Minor?</div><div class="pdesc">Try both on the music player below.</div></div></div>
+        </div>
+
+      </section>
+
+      <aside class="panel">
+        <div class="card">
+          <div class="ribbon">Surprise for Kavya &amp; Pragya</div>
+          <p style="margin:10px 0 0;color:var(--muted)">Play a happy tune or tap the confetti for instant celebration.</p>
+
+          <div class="actions">
+            <button class="btn btn-music" id="playBtn">Play Tune</button>
+            <button class="btn btn-puzzle" id="newPuzzle">Give a Puzzle</button>
+            <button class="btn" id="confettiBtn" style="background:linear-gradient(90deg,#ffd166,#ff6b6b);">Celebrate 🎉</button>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:0.9rem">Tip: Click "Give a Puzzle" for a random riddle or brain-teaser to play together.</div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px">Quick Puzzles</h3>
+          <ol style="margin:0 0 0 18px;color:var(--muted)">
+            <li>What has keys but can't open locks? (Answer: Piano)</li>
+            <li>I’m tall when I’m young, short when I’m old. What am I? (Candle)</li>
+            <li>Name three consecutive days without using Mon/Tue/Wed... (Yesterday, Today, Tomorrow)</li>
+          </ol>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      <div class="card" style="display:inline-block;padding:10px 16px;border-radius:12px;">
+        Made with ❤️ for <strong>Kavya Didi</strong> &amp; <strong>Pragya Didi</strong> — Happy Raksha Bandhan!
+      </div>
+    </footer>
+  </div>
+
+  <audio id="tune" preload="auto">
+    <!-- small embedded tone using data URI (short beep melody) -->
+    <source src="data:audio/mpeg;base64,//uQZAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCA..." type="audio/mpeg">
+    <!-- If you want real songs, replace the <source> with a file path like audio/tune.mp3 -->
+  </audio>
+
+  <script>
+    // Simple confetti effect (lightweight)
+    const confettiCanvas = document.getElementById('confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    let W = confettiCanvas.width = innerWidth;
+    let H = confettiCanvas.height = innerHeight;
+    window.addEventListener('resize',()=>{W=confettiCanvas.width=innerWidth;H=confettiCanvas.height=innerHeight});
+
+    function random(min,max){return Math.random()*(max-min)+min}
+    class Confetto{constructor(){this.x=random(0,W);this.y=random(-H,0);this.r=random(6,12);this.d=random(10,30);this.t=random(0,Math.PI*2);this.vy=random(1,3);this.vx=random(-1,1);this.color=['#ffd166','#ff6b6b','#6b8eff','#7be495'][Math.floor(random(0,4))];}
+      update(){this.y+=this.vy;this.x+=this.vx;this.t+=0.05;if(this.y>H+20)this.y=-10;}
+      draw(){ctx.beginPath();ctx.fillStyle=this.color;ctx.ellipse(this.x,this.y,this.r,this.r/1.4,this.t,0,Math.PI*2);ctx.fill();}
+    }
+    const confs=[];for(let i=0;i<40;i++)confs.push(new Confetto());
+    let confettiOn=false;
+    function loop(){ctx.clearRect(0,0,W,H);if(confettiOn){for(const c of confs){c.update();c.draw();}}requestAnimationFrame(loop);}loop();
+    document.getElementById('confettiBtn').addEventListener('click',()=>{confettiOn=true;setTimeout(()=>confettiOn=false,4500)});
+
+    // Simple tune (WebAudio) if audio data URI not available
+    const playBtn=document.getElementById('playBtn');
+    let audioCtx=null;
+    playBtn.addEventListener('click',async ()=>{
+      if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      const now=audioCtx.currentTime;
+      // build a short melody using oscillator
+      const notes=[523.25,659.25,783.99,1046.5]; // C5, E5, G5, C6
+      for(let i=0;i<notes.length;i++){
+        const o=audioCtx.createOscillator();
+        const g=audioCtx.createGain();
+        o.type='sine';o.frequency.value=notes[i];
+        g.gain.setValueAtTime(0,now + i*0.25);
+        g.gain.linearRampToValueAtTime(0.12, now + i*0.25 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.25 + 0.24);
+        o.connect(g);g.connect(audioCtx.destination);o.start(now + i*0.25);o.stop(now + i*0.25 + 0.25);
+      }
+    });
+
+    // Puzzle generator
+    const puzzles=[
+      {q:'I speak without a mouth and hear without ears. I have nobody, but I come alive with wind. What am I?',a:'Echo'},
+      {q:'What gets wetter as it dries?',a:'Towel'},
+      {q:'I have keys but no locks. I have space but no rooms. You can enter but can’t go outside. What am I?',a:'Keyboard'},
+      {q:'What can travel around the world while staying in a corner?',a:'Stamp'}
+    ];
+    document.getElementById('newPuzzle').addEventListener('click',()=>{
+      const p=puzzles[Math.floor(Math.random()*puzzles.length)];
+      alert('Puzzle: '+p.q+'\n\nAnswer: '+p.a);
+    });
+
+    // Optional: smooth scroll for single page feel
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
+
+  </script>
+</body>
+</html>
